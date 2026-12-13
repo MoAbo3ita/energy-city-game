@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدينة الطاقة – تحدي المخترعين</title>
+  <meta name="description" content="لعبة تعليمية في العلوم للصف الأول الإعدادي تنمي الطلاقة والمرونة والأصالة من خلال موضوع الطاقة.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- شريط علوي -->
+  <header class="hud hidden" id="hud">
+    <div class="hud-player"><span id="hudAvatar">🧑‍🔬</span> <b id="hudName">المخترع</b></div>
+    <div class="hud-scores">
+      <span class="pill fl" title="الطلاقة">💧 طلاقة <b id="sFl">0</b></span>
+      <span class="pill fx" title="المرونة">🔄 مرونة <b id="sFx">0</b></span>
+      <span class="pill or" title="الأصالة">⭐ أصالة <b id="sOr">0</b></span>
+    </div>
+    <button class="icon-btn" id="muteBtn" title="الصوت">🔈</button>
+  </header>
+
+  <main id="app">
+
+    <!-- 1) البداية -->
+    <section class="screen active" id="scr-start">
+      <div class="logo">⚡</div>
+      <h1>مدينة الطاقة</h1>
+      <p class="sub">تحدي المخترعين</p>
+      <p class="lead">رجّع النور لمدينة نورستان بأفكارك: فكّر <b>كتير</b>، وفكّر <b>بطرق مختلفة</b>، وفكّر في حاجات <b>محدش فكّر فيها</b>.</p>
+      <div class="row">
+        <button class="btn primary big" data-go="scr-create">ابدأ المهمة</button>
+        <button class="btn ghost" data-go="scr-help">التعليمات</button>
+      </div>
+      <p class="meta">علوم · الصف الأول الإعدادي · الطاقة وصورها وتحولاتها · 30–35 دقيقة</p>
+    </section>
+
+    <!-- التعليمات -->
+    <section class="screen" id="scr-help">
+      <h2>إزاي تلعب؟</h2>
+      <div class="cards3">
+        <div class="card"><div class="ci">💧</div><h3>الطلاقة</h3><p>كل فكرة صحيحة = نقطة. كل ما تكتب أكتر، تنوّر أكتر.</p></div>
+        <div class="card"><div class="ci">🔄</div><h3>المرونة</h3><p>كل صورة طاقة جديدة تستخدمها = 3 نقاط. نوّع أفكارك!</p></div>
+        <div class="card"><div class="ci">⭐</div><h3>الأصالة</h3><p>الفكرة الشائعة = 0، القليلة = 2، الفكرة النادرة = 5.</p></div>
+      </div>
+      <p class="note">مفيش إجابة بتنقصك نقط. الفكرة اللي مالهاش علاقة بالطاقة بس مش بتتحسب. اكتب من غير خوف!</p>
+      <button class="btn primary" data-go="scr-start">رجوع</button>
+    </section>
+
+    <!-- 2) إنشاء المخترع -->
+    <section class="screen" id="scr-create">
+      <h2>اعمل شخصيتك</h2>
+      <div class="avatars" id="avatars"></div>
+      <label class="field">
+        <span>اسم المخترع</span>
+        <input id="playerName" maxlength="20" placeholder="اكتب اسمك هنا">
+      </label>
+      <button class="btn primary" id="createBtn">يلا بينا</button>
+    </section>
+
+    <!-- 3) المقدمة -->
+    <section class="screen" id="scr-intro">
+      <div class="city-wrap small" id="introCity"></div>
+      <div class="dialog">
+        <div class="speaker">👩‍🔬</div>
+        <div>
+          <b>د. شمس</b>
+          <p id="introText"></p>
+        </div>
+      </div>
+      <button class="btn primary" data-go="scr-map">على الخريطة!</button>
+    </section>
+
+    <!-- 4) الخريطة -->
+    <section class="screen" id="scr-map">
+      <h2>خريطة نورستان</h2>
+      <p class="sub">اختار الحي المفتوح وابدأ التحدي</p>
+      <div class="city-wrap" id="mapCity"></div>
+      <div class="districts" id="districts"></div>
+    </section>
+
+    <!-- 5) شاشة التحدي العامة -->
+    <section class="screen" id="scr-challenge">
+      <div class="ch-head">
+        <div>
+          <span class="tag" id="chTag">المرحلة</span>
+          <h2 id="chTitle"></h2>
+        </div>
+        <div class="timer" id="timer" hidden><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="t-bg"/><circle cx="22" cy="22" r="19" class="t-fg" id="timerRing"/></svg><span id="timerNum">90</span></div>
+      </div>
+      <div class="ch-text"><p id="chText"></p><button class="icon-btn" id="speakBtn" title="اقرأ التحدي">🔊</button></div>
+      <div id="chBody"></div>
+      <div class="ch-foot">
+        <button class="btn ghost" id="chSkip">خلصت</button>
+      </div>
+    </section>
+
+    <!-- 6) نتيجة المرحلة -->
+    <section class="screen" id="scr-result">
+      <div class="big-emoji" id="resEmoji">🎉</div>
+      <h2 id="resTitle"></h2>
+      <p id="resText" class="lead"></p>
+      <div id="resList"></div>
+      <button class="btn primary" id="resNext">كمّل</button>
+    </section>
+
+    <!-- 7) الشهادة -->
+    <section class="screen" id="scr-cert">
+      <div class="city-wrap" id="finalCity"></div>
+      <div class="cert" id="cert">
+        <div class="cert-seal">⚡</div>
+        <p class="cert-small">شهادة</p>
+        <h2>مخترع نورستان</h2>
+        <p>تشهد مدينة نورستان بأن المخترع</p>
+        <p class="cert-name"><span id="cAvatar"></span> <span id="cName"></span></p>
+        <p>رجّع النور للمدينة بأفكاره</p>
+        <div class="meters" id="meters"></div>
+        <div class="badges" id="badges"></div>
+        <div class="dialog in-cert"><div class="speaker">👩‍🔬</div><p id="advice"></p></div>
+        <p class="cert-date" id="cDate"></p>
+      </div>
+      <div class="row no-print">
+        <button class="btn primary" onclick="window.print()">اطبع الشهادة</button>
+        <button class="btn ghost" id="teacherBtn">لوحة المعلم</button>
+        <button class="btn ghost" id="replayBtn">العب تاني</button>
+      </div>
+    </section>
+
+    <!-- 8) لوحة المعلم -->
+    <section class="screen" id="scr-teacher">
+      <h2>لوحة المعلم</h2>
+      <p class="sub">دي الأفكار اللي اللعبة اعتبرتها «نادرة» لأنها مش في بنك الإجابات الشائعة. وافق أو ارفض كل فكرة، والدرجة هتتعدل.</p>
+      <div id="teacherList"></div>
+      <button class="btn primary" id="teacherDone">رجوع للشهادة</button>
+    </section>
+
+  </main>
+
+  <!-- فولت الروبوت -->
+  <div class="volt" id="volt" aria-live="polite">
+    <div class="volt-bot">🤖</div>
+    <div class="volt-bubble"><b>فولت:</b> <span id="voltText"></span></div>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
